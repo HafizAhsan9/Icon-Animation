@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>3D Social Rectangle Tiles</title>
+
+<link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+:root{
+  --width: 260px;
+  --height: 85px;
+  --radius: 10px;
+  --shadow: rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg, #ece9e6, #ffffff);
+  font-family: system-ui, Arial, sans-serif;
+  perspective: 1200px;
+}
+
+.container{
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  transform-style: preserve-3d;
+}
+
+.tile{
+  width: var(--width);
+  height: var(--height);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: 28px;
+  background: white;
+  color: #333;
+  box-shadow: 0 18px 28px -8px var(--shadow);
+  transform-style: preserve-3d;
+  cursor: pointer;
+  position: relative;
+  padding-left: 28px;
+  gap: 18px;
+  transition: transform .4s ease, box-shadow .4s ease, background .3s ease, color .3s ease;
+  
+  /* Thicker from bottom look */
+  transform: perspective(600px) rotateX(6deg) scaleY(1.08);
+}
+
+.tile::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius: var(--radius);
+  transform: translateZ(-18px) translate(10px,16px);
+  background: rgba(0,0,0,0.09);
+  z-index:-1;
+}
+
+.tile span {
+  font-weight: 600;
+}
+
+.tile:hover{
+  transform: perspective(600px) rotateX(6deg) scaleY(1.18) translateZ(25px);
+  box-shadow: 0 25px 40px -6px var(--shadow);
+}
+
+/* Brand Colors */
+.facebook i { color: #3b5998; }
+.twitter i { color: #1da1f2; }
+.google i { color: #ea4335; }
+.youtube i { color: #ff0000; }
+
+/* Hover colors */
+.facebook:hover { background: #3b5998; color: white; }
+.twitter:hover  { background: #1da1f2; color: white; }
+.google:hover   { background: #ea4335; color: white; }
+.youtube:hover  { background: #ff0000; color: white; }
+
+.facebook:hover i,
+.twitter:hover i,
+.google:hover i,
+.youtube:hover i {
+  color: white;
+}
+
+@media(max-width:600px){
+  :root{ --width: 220px; --height: 70px; }
+  .tile { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="tile facebook"><i class="fab fa-facebook-f"></i> <span>Facebook</span></div>
+  <div class="tile twitter"><i class="fab fa-twitter"></i> <span>Twitter</span></div>
+  <div class="tile google"><i class="fab fa-google"></i> <span>Google</span></div>
+  <div class="tile youtube"><i class="fab fa-youtube"></i> <span>YouTube</span></div>
+</div>
+
+<script>
+// Sequential bounce animation
+const tiles = document.querySelectorAll('.tile');
+
+function animateTiles(){
+  tiles.forEach((tile, i) => {
+    let delay = i * 200; 
+    setTimeout(() => {
+      tile.animate([
+        { transform: 'perspective(600px) rotateX(6deg) scaleY(1.08)' },
+        { transform: 'perspective(600px) rotateX(9deg) scaleY(1.15)' },
+        { transform: 'perspective(600px) rotateX(6deg) scaleY(1.08)' }
+      ], {
+        duration: 1000,
+        easing: 'ease-in-out'
+      });
+    }, delay);
+  });
+}
+
+setInterval(animateTiles, 3000);
+
+// Gentle floating effect
+let angle = 0;
+function rotateContainer(){
+  angle += 0.1;
+  document.querySelector('.container').style.transform =
+    `rotateY(${Math.sin(angle/10)*3}deg) rotateX(${Math.cos(angle/10)*3}deg)`;
+  requestAnimationFrame(rotateContainer);
+}
+rotateContainer();
+</script>
+
+</body>
+</html>
